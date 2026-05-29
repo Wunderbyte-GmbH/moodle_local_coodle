@@ -1,0 +1,330 @@
+﻿2026-05-28T11:32:22.9094896Z Current runner version: '2.334.0'
+2026-05-28T11:32:22.9129190Z ##[group]Runner Image Provisioner
+2026-05-28T11:32:22.9130277Z Hosted Compute Agent
+2026-05-28T11:32:22.9131148Z Version: 20260213.493
+2026-05-28T11:32:22.9132236Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-05-28T11:32:22.9133296Z Build Date: 2026-02-13T00:28:41Z
+2026-05-28T11:32:22.9134462Z Worker ID: {2087572c-9a55-4858-a2bf-c0589c29f6e7}
+2026-05-28T11:32:22.9136037Z Azure Region: eastus
+2026-05-28T11:32:22.9136885Z ##[endgroup]
+2026-05-28T11:32:22.9139238Z ##[group]Operating System
+2026-05-28T11:32:22.9140205Z Ubuntu
+2026-05-28T11:32:22.9140851Z 24.04.4
+2026-05-28T11:32:22.9141506Z LTS
+2026-05-28T11:32:22.9142323Z ##[endgroup]
+2026-05-28T11:32:22.9142999Z ##[group]Runner Image
+2026-05-28T11:32:22.9144121Z Image: ubuntu-24.04
+2026-05-28T11:32:22.9144955Z Version: 20260518.149.1
+2026-05-28T11:32:22.9146759Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260518.149/images/ubuntu/Ubuntu2404-Readme.md
+2026-05-28T11:32:22.9149118Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260518.149
+2026-05-28T11:32:22.9150556Z ##[endgroup]
+2026-05-28T11:32:22.9155519Z ##[group]GITHUB_TOKEN Permissions
+2026-05-28T11:32:22.9158622Z Actions: write
+2026-05-28T11:32:22.9159578Z ArtifactMetadata: write
+2026-05-28T11:32:22.9160442Z Attestations: write
+2026-05-28T11:32:22.9161152Z Checks: write
+2026-05-28T11:32:22.9162089Z CodeQuality: write
+2026-05-28T11:32:22.9162856Z Contents: write
+2026-05-28T11:32:22.9163642Z Deployments: write
+2026-05-28T11:32:22.9164649Z Discussions: write
+2026-05-28T11:32:22.9165339Z Issues: write
+2026-05-28T11:32:22.9166146Z Metadata: read
+2026-05-28T11:32:22.9166819Z Models: read
+2026-05-28T11:32:22.9167661Z Packages: write
+2026-05-28T11:32:22.9168658Z Pages: write
+2026-05-28T11:32:22.9169360Z PullRequests: write
+2026-05-28T11:32:22.9170164Z RepositoryProjects: write
+2026-05-28T11:32:22.9171101Z SecurityEvents: write
+2026-05-28T11:32:22.9171999Z Statuses: write
+2026-05-28T11:32:22.9172737Z VulnerabilityAlerts: read
+2026-05-28T11:32:22.9173655Z ##[endgroup]
+2026-05-28T11:32:22.9176963Z Secret source: Actions
+2026-05-28T11:32:22.9178264Z Prepare workflow directory
+2026-05-28T11:32:22.9645308Z Prepare all required actions
+2026-05-28T11:32:22.9699285Z Getting action download info
+2026-05-28T11:32:23.3210971Z Download action repository 'actions/checkout@v4' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-05-28T11:32:23.4205939Z Download action repository 'tj-actions/changed-files@2f7c5bfce28377bc069a65ba478de0a74aa0ca32' (SHA:2f7c5bfce28377bc069a65ba478de0a74aa0ca32)
+2026-05-28T11:32:23.6057533Z Download action repository 'shivammathur/setup-php@9e72090525849c5e82e596468b86eb55e9cc5401' (SHA:9e72090525849c5e82e596468b86eb55e9cc5401)
+2026-05-28T11:32:23.8743116Z Uses: Wunderbyte-GmbH/catalyst-moodle-workflows/.github/workflows/ci.yml@refs/heads/main (c779ffbef81700012c7b5056b0167393404cd8ae)
+2026-05-28T11:32:23.8748343Z ##[group] Inputs
+2026-05-28T11:32:23.8748919Z   internal_workflow_branch: main
+2026-05-28T11:32:23.8749832Z   enable_self_hosted_ci: false
+2026-05-28T11:32:23.8750355Z   codechecker_max_warnings: 0
+2026-05-28T11:32:23.8750872Z   extra_php_extensions: 
+2026-05-28T11:32:23.8751344Z   extra_plugin_runners: 
+2026-05-28T11:32:23.8751797Z   workarounds: 
+2026-05-28T11:32:23.8752212Z   custom_steps: 
+2026-05-28T11:32:23.8752640Z   disable_behat: false
+2026-05-28T11:32:23.8753102Z   disable_mustache: false
+2026-05-28T11:32:23.8753584Z   disable_phplint: false
+2026-05-28T11:32:23.8754503Z   disable_phpdoc: false
+2026-05-28T11:32:23.8754977Z   disable_phpcs: false
+2026-05-28T11:32:23.8755440Z   disable_phpunit: false
+2026-05-28T11:32:23.8755930Z   disable_grunt: false
+2026-05-28T11:32:23.8756393Z   disable_master: false
+2026-05-28T11:32:23.8756864Z   disable_release: true
+2026-05-28T11:32:23.8757316Z   enable_phpmd: true
+2026-05-28T11:32:23.8757783Z   disable_phpcpd: false
+2026-05-28T11:32:23.8758242Z   disable_ci_validate: false
+2026-05-28T11:32:23.8759076Z   release_branches: 
+2026-05-28T11:32:23.8760097Z   moodle_branches: MOODLE_402_STABLE MOODLE_403_STABLE MOODLE_404_STABLE MOODLE_405_STABLE MOODLE_501_STABLE
+2026-05-28T11:32:23.8761063Z   min_php: 7.4
+2026-05-28T11:32:23.8761493Z   mustache_ignore_names: 
+2026-05-28T11:32:23.8761985Z   codechecker_ignore_paths: 
+2026-05-28T11:32:23.8762501Z   phpdocchecker_ignore_paths: 
+2026-05-28T11:32:23.8763049Z   ignore_paths: 
+2026-05-28T11:32:23.8763473Z   ignore_names: 
+2026-05-28T11:32:23.8764028Z ##[endgroup]
+2026-05-28T11:32:23.8764486Z Complete job name: ci / prepare test matrix
+2026-05-28T11:32:23.9466417Z ##[group]Run publishable=false
+2026-05-28T11:32:23.9467077Z [36;1mpublishable=false[0m
+2026-05-28T11:32:23.9467579Z [36;1m[0m
+2026-05-28T11:32:23.9468132Z [36;1mecho "publishable=$publishable" >> $GITHUB_OUTPUT[0m
+2026-05-28T11:32:23.9508462Z shell: /usr/bin/bash -e {0}
+2026-05-28T11:32:23.9509252Z ##[endgroup]
+2026-05-28T11:32:23.9853204Z ##[group]Run actions/checkout@v4
+2026-05-28T11:32:23.9853794Z with:
+2026-05-28T11:32:23.9854654Z   path: ci
+2026-05-28T11:32:23.9855180Z   repository: Wunderbyte-GmbH/catalyst-moodle-workflows
+2026-05-28T11:32:23.9855820Z   ref: main
+2026-05-28T11:32:23.9856473Z   token: ***
+2026-05-28T11:32:23.9856901Z   ssh-strict: true
+2026-05-28T11:32:23.9857334Z   ssh-user: git
+2026-05-28T11:32:23.9857761Z   persist-credentials: true
+2026-05-28T11:32:23.9858246Z   clean: true
+2026-05-28T11:32:23.9858665Z   sparse-checkout-cone-mode: true
+2026-05-28T11:32:23.9859190Z   fetch-depth: 1
+2026-05-28T11:32:23.9859603Z   fetch-tags: false
+2026-05-28T11:32:23.9860032Z   show-progress: true
+2026-05-28T11:32:23.9860461Z   lfs: false
+2026-05-28T11:32:23.9860859Z   submodules: false
+2026-05-28T11:32:23.9861298Z   set-safe-directory: true
+2026-05-28T11:32:23.9861774Z ##[endgroup]
+2026-05-28T11:32:24.0955333Z Syncing repository: Wunderbyte-GmbH/catalyst-moodle-workflows
+2026-05-28T11:32:24.0957613Z ##[group]Getting Git version info
+2026-05-28T11:32:24.0958463Z Working directory is '/home/runner/work/moodle_local_coodle/moodle_local_coodle/ci'
+2026-05-28T11:32:24.0959609Z [command]/usr/bin/git version
+2026-05-28T11:32:24.1010573Z git version 2.54.0
+2026-05-28T11:32:24.1036077Z ##[endgroup]
+2026-05-28T11:32:24.1059066Z Temporarily overriding HOME='/home/runner/work/_temp/30436981-eab1-49af-935e-5471743751f0' before making global git config changes
+2026-05-28T11:32:24.1061555Z Adding repository directory to the temporary git global config as a safe directory
+2026-05-28T11:32:24.1065352Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/moodle_local_coodle/moodle_local_coodle/ci
+2026-05-28T11:32:24.1105829Z ##[group]Initializing the repository
+2026-05-28T11:32:24.1110834Z [command]/usr/bin/git init /home/runner/work/moodle_local_coodle/moodle_local_coodle/ci
+2026-05-28T11:32:24.1184416Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-05-28T11:32:24.1186090Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-05-28T11:32:24.1187625Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-05-28T11:32:24.1188864Z hint: call:
+2026-05-28T11:32:24.1189360Z hint:
+2026-05-28T11:32:24.1189869Z hint: 	git config --global init.defaultBranch <name>
+2026-05-28T11:32:24.1190492Z hint:
+2026-05-28T11:32:24.1191069Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-05-28T11:32:24.1192001Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-05-28T11:32:24.1192853Z hint:
+2026-05-28T11:32:24.1193402Z hint: 	git branch -m <name>
+2026-05-28T11:32:24.1194078Z hint:
+2026-05-28T11:32:24.1194723Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-05-28T11:32:24.1196019Z Initialized empty Git repository in /home/runner/work/moodle_local_coodle/moodle_local_coodle/ci/.git/
+2026-05-28T11:32:24.1198634Z [command]/usr/bin/git remote add origin https://github.com/Wunderbyte-GmbH/catalyst-moodle-workflows
+2026-05-28T11:32:24.1236673Z ##[endgroup]
+2026-05-28T11:32:24.1237888Z ##[group]Disabling automatic garbage collection
+2026-05-28T11:32:24.1242713Z [command]/usr/bin/git config --local gc.auto 0
+2026-05-28T11:32:24.1276263Z ##[endgroup]
+2026-05-28T11:32:24.1277445Z ##[group]Setting up auth
+2026-05-28T11:32:24.1283176Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-05-28T11:32:24.1316362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-05-28T11:32:24.1624111Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-05-28T11:32:24.1656984Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-05-28T11:32:24.1889664Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-28T11:32:24.1923251Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-05-28T11:32:24.2159804Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-05-28T11:32:24.2195590Z ##[endgroup]
+2026-05-28T11:32:24.2196753Z ##[group]Fetching the repository
+2026-05-28T11:32:24.2203762Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-05-28T11:32:24.5513021Z From https://github.com/Wunderbyte-GmbH/catalyst-moodle-workflows
+2026-05-28T11:32:24.5515089Z  * [new branch]      main       -> origin/main
+2026-05-28T11:32:24.5548059Z ##[endgroup]
+2026-05-28T11:32:24.5549240Z ##[group]Determining the checkout info
+2026-05-28T11:32:24.5554704Z [command]/usr/bin/git branch --list --remote origin/main
+2026-05-28T11:32:24.5580323Z   origin/main
+2026-05-28T11:32:24.5585597Z ##[endgroup]
+2026-05-28T11:32:24.5589114Z [command]/usr/bin/git sparse-checkout disable
+2026-05-28T11:32:24.5697653Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-05-28T11:32:24.5701653Z ##[group]Checking out the ref
+2026-05-28T11:32:24.5702966Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-05-28T11:32:24.5757332Z Switched to a new branch 'main'
+2026-05-28T11:32:24.5759860Z branch 'main' set up to track 'origin/main'.
+2026-05-28T11:32:24.5766713Z ##[endgroup]
+2026-05-28T11:32:24.5807462Z [command]/usr/bin/git log -1 --format=%H
+2026-05-28T11:32:24.5831812Z c779ffbef81700012c7b5056b0167393404cd8ae
+2026-05-28T11:32:24.6122637Z ##[group]Run actions/checkout@v4
+2026-05-28T11:32:24.6123687Z with:
+2026-05-28T11:32:24.6124761Z   fetch-depth: 20
+2026-05-28T11:32:24.6125590Z   path: plugin
+2026-05-28T11:32:24.6126380Z   submodules: true
+2026-05-28T11:32:24.6127363Z   repository: Wunderbyte-GmbH/moodle_local_coodle
+2026-05-28T11:32:24.6128865Z   token: ***
+2026-05-28T11:32:24.6129632Z   ssh-strict: true
+2026-05-28T11:32:24.6130446Z   ssh-user: git
+2026-05-28T11:32:24.6131255Z   persist-credentials: true
+2026-05-28T11:32:24.6132204Z   clean: true
+2026-05-28T11:32:24.6133033Z   sparse-checkout-cone-mode: true
+2026-05-28T11:32:24.6134215Z   fetch-tags: false
+2026-05-28T11:32:24.6135071Z   show-progress: true
+2026-05-28T11:32:24.6135917Z   lfs: false
+2026-05-28T11:32:24.6136713Z   set-safe-directory: true
+2026-05-28T11:32:24.6137627Z ##[endgroup]
+2026-05-28T11:32:24.7109526Z Syncing repository: Wunderbyte-GmbH/moodle_local_coodle
+2026-05-28T11:32:24.7116498Z ##[group]Getting Git version info
+2026-05-28T11:32:24.7119206Z Working directory is '/home/runner/work/moodle_local_coodle/moodle_local_coodle/plugin'
+2026-05-28T11:32:24.7158308Z [command]/usr/bin/git version
+2026-05-28T11:32:24.7194764Z git version 2.54.0
+2026-05-28T11:32:24.7219817Z ##[endgroup]
+2026-05-28T11:32:24.7234551Z Temporarily overriding HOME='/home/runner/work/_temp/9900d601-dbc7-44a6-ac67-5456e886ec95' before making global git config changes
+2026-05-28T11:32:24.7239325Z Adding repository directory to the temporary git global config as a safe directory
+2026-05-28T11:32:24.7249475Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/moodle_local_coodle/moodle_local_coodle/plugin
+2026-05-28T11:32:24.7281108Z ##[group]Initializing the repository
+2026-05-28T11:32:24.7287530Z [command]/usr/bin/git init /home/runner/work/moodle_local_coodle/moodle_local_coodle/plugin
+2026-05-28T11:32:24.7324517Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-05-28T11:32:24.7327710Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-05-28T11:32:24.7330732Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-05-28T11:32:24.7333174Z hint: call:
+2026-05-28T11:32:24.7334542Z hint:
+2026-05-28T11:32:24.7335918Z hint: 	git config --global init.defaultBranch <name>
+2026-05-28T11:32:24.7337828Z hint:
+2026-05-28T11:32:24.7339532Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-05-28T11:32:24.7342393Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-05-28T11:32:24.7344780Z hint:
+2026-05-28T11:32:24.7345616Z hint: 	git branch -m <name>
+2026-05-28T11:32:24.7346554Z hint:
+2026-05-28T11:32:24.7347836Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-05-28T11:32:24.7350916Z Initialized empty Git repository in /home/runner/work/moodle_local_coodle/moodle_local_coodle/plugin/.git/
+2026-05-28T11:32:24.7356453Z [command]/usr/bin/git remote add origin https://github.com/Wunderbyte-GmbH/moodle_local_coodle
+2026-05-28T11:32:24.7371774Z ##[endgroup]
+2026-05-28T11:32:24.7374127Z ##[group]Disabling automatic garbage collection
+2026-05-28T11:32:24.7376236Z [command]/usr/bin/git config --local gc.auto 0
+2026-05-28T11:32:24.7407499Z ##[endgroup]
+2026-05-28T11:32:24.7409555Z ##[group]Setting up auth
+2026-05-28T11:32:24.7414329Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-05-28T11:32:24.7445043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-05-28T11:32:24.7678357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-05-28T11:32:24.7709778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-05-28T11:32:24.7961714Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-28T11:32:24.8005757Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-05-28T11:32:24.8263003Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-05-28T11:32:24.8299604Z ##[endgroup]
+2026-05-28T11:32:24.8300933Z ##[group]Fetching the repository
+2026-05-28T11:32:24.8308548Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=20 origin +6534a12d170e15504c825d36559e158bfacfbd5a:refs/remotes/origin/MOODLE_501_STABLE
+2026-05-28T11:32:25.0781689Z From https://github.com/Wunderbyte-GmbH/moodle_local_coodle
+2026-05-28T11:32:25.0783756Z  * [new ref]         6534a12d170e15504c825d36559e158bfacfbd5a -> origin/MOODLE_501_STABLE
+2026-05-28T11:32:25.0812155Z ##[endgroup]
+2026-05-28T11:32:25.0814478Z ##[group]Determining the checkout info
+2026-05-28T11:32:25.0816752Z ##[endgroup]
+2026-05-28T11:32:25.0818761Z [command]/usr/bin/git sparse-checkout disable
+2026-05-28T11:32:25.0858022Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-05-28T11:32:25.0885358Z ##[group]Checking out the ref
+2026-05-28T11:32:25.0889505Z [command]/usr/bin/git checkout --progress --force -B MOODLE_501_STABLE refs/remotes/origin/MOODLE_501_STABLE
+2026-05-28T11:32:25.1069236Z Switched to a new branch 'MOODLE_501_STABLE'
+2026-05-28T11:32:25.1071474Z branch 'MOODLE_501_STABLE' set up to track 'origin/MOODLE_501_STABLE'.
+2026-05-28T11:32:25.1079284Z ##[endgroup]
+2026-05-28T11:32:25.1084407Z ##[group]Setting up auth for fetching submodules
+2026-05-28T11:32:25.1086329Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-05-28T11:32:25.1122985Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-05-28T11:32:25.1151738Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-05-28T11:32:25.1181211Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-63855839@github.com:
+2026-05-28T11:32:25.1209794Z ##[endgroup]
+2026-05-28T11:32:25.1211599Z ##[group]Fetching submodules
+2026-05-28T11:32:25.1213395Z [command]/usr/bin/git submodule sync
+2026-05-28T11:32:25.1455516Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=20
+2026-05-28T11:32:25.1697779Z [command]/usr/bin/git submodule foreach git config --local gc.auto 0
+2026-05-28T11:32:25.1930109Z ##[endgroup]
+2026-05-28T11:32:25.1932046Z ##[group]Persisting credentials for submodules
+2026-05-28T11:32:25.1941027Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-05-28T11:32:25.2178202Z [command]/usr/bin/git submodule foreach sh -c "git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-05-28T11:32:25.2420022Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-05-28T11:32:25.2674968Z [command]/usr/bin/git submodule foreach git config --local --add 'url.https://github.com/.insteadOf' 'org-63855839@github.com:'
+2026-05-28T11:32:25.2923763Z ##[endgroup]
+2026-05-28T11:32:25.2962384Z [command]/usr/bin/git log -1 --format=%H
+2026-05-28T11:32:25.2986781Z 6534a12d170e15504c825d36559e158bfacfbd5a
+2026-05-28T11:32:25.3203022Z ##[group]Run shivammathur/setup-php@9e72090525849c5e82e596468b86eb55e9cc5401
+2026-05-28T11:32:25.3204575Z with:
+2026-05-28T11:32:25.3205273Z   php-version: 8.1
+2026-05-28T11:32:25.3206035Z   coverage: none
+2026-05-28T11:32:25.3206800Z   ini-file: production
+2026-05-28T11:32:25.3207598Z ##[endgroup]
+2026-05-28T11:32:25.3977437Z [command]/usr/bin/bash /home/runner/work/_actions/shivammathur/setup-php/9e72090525849c5e82e596468b86eb55e9cc5401/src/scripts/run.sh
+2026-05-28T11:32:25.4237277Z 
+2026-05-28T11:32:25.4238476Z [90;1m==> [0m[37;1mSetup PHP[0m
+2026-05-28T11:32:28.5394234Z [32;1m✓ [0m[34;1mPHP [0m[90;1mInstalled PHP 8.1.34[0m
+2026-05-28T11:32:28.5395049Z 
+2026-05-28T11:32:28.5395309Z [90;1m==> [0m[37;1mSetup Tools[0m
+2026-05-28T11:32:28.7728654Z [32;1m✓ [0m[34;1mcomposer [0m[90;1mAdded composer 2.10.0[0m
+2026-05-28T11:32:28.7729447Z 
+2026-05-28T11:32:28.7729617Z [90;1m==> [0m[37;1mSetup Coverage[0m
+2026-05-28T11:32:29.0386308Z [32;1m✓ [0m[34;1mnone [0m[90;1mDisabled Xdebug and PCOV[0m
+2026-05-28T11:32:29.0387272Z 
+2026-05-28T11:32:29.0387915Z [90;1m==> [0m[37;1mSponsor setup-php[0m
+2026-05-28T11:32:29.0389097Z [32;1m✓ [0m[34;1msetup-php [0m[90;1mhttps://setup-php.com/sponsor[0m
+2026-05-28T11:32:29.0583312Z ##[group]Run chmod +x "${GITHUB_WORKSPACE}/ci/.github/actions/parse-version/script.sh"
+2026-05-28T11:32:29.0584473Z [36;1mchmod +x "${GITHUB_WORKSPACE}/ci/.github/actions/parse-version/script.sh"[0m
+2026-05-28T11:32:29.0584977Z [36;1m"${GITHUB_WORKSPACE}/ci/.github/actions/parse-version/script.sh"[0m
+2026-05-28T11:32:29.0625836Z shell: /usr/bin/bash -e {0}
+2026-05-28T11:32:29.0626318Z env:
+2026-05-28T11:32:29.0626535Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-05-28T11:32:29.0626790Z   COMPOSER_NO_INTERACTION: 1
+2026-05-28T11:32:29.0627009Z   COMPOSER_NO_AUDIT: 1
+2026-05-28T11:32:29.0627218Z   disable_master: false
+2026-05-28T11:32:29.0627623Z   filter: MOODLE_402_STABLE MOODLE_403_STABLE MOODLE_404_STABLE MOODLE_405_STABLE MOODLE_501_STABLE
+2026-05-28T11:32:29.0628048Z   min_php: 7.4
+2026-05-28T11:32:29.0628247Z ##[endgroup]
+2026-05-28T11:32:29.0737104Z Hello from bash!
+2026-05-28T11:32:29.1089399Z PHP 8.1.34 (cli) (built: May 14 2026 23:58:20) (NTS)
+2026-05-28T11:32:29.1090035Z Copyright (c) The PHP Group
+2026-05-28T11:32:29.1090402Z Zend Engine v4.1.34, Copyright (c) Zend Technologies
+2026-05-28T11:32:29.1090808Z     with Zend OPcache v8.1.34, Copyright (c), by Zend Technologies
+2026-05-28T11:32:29.4145986Z PHP Warning:  file_get_contents(https://download.moodle.org/api/1.3/updates.php?format=json&version=0.0&branch=3.8): Failed to open stream: HTTP request failed! HTTP/1.1 403 Forbidden
+2026-05-28T11:32:29.4147125Z  in /home/runner/work/moodle_local_coodle/moodle_local_coodle/ci/.github/actions/parse-version/script.php on line 63
+2026-05-28T11:32:29.4147973Z Hello from PHP!
+2026-05-28T11:32:29.4148675Z 
+2026-05-28T11:32:29.4154508Z Setting output.. matrix = {"include":[{"moodle-branch":"MOODLE_501_STABLE","php":"8.4","node":"22.14","mariadb-ver":"10.11","pgsql-ver":"15","mysql-ver":"8.4","database":"mariadb"},{"moodle-branch":"MOODLE_501_STABLE","php":"8.2","node":"22.14","mariadb-ver":"10.11","pgsql-ver":"15","mysql-ver":"8.4","database":"pgsql"},{"moodle-branch":"MOODLE_405_STABLE","php":"8.3","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"mariadb"},{"moodle-branch":"MOODLE_405_STABLE","php":"8.1","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"pgsql"},{"moodle-branch":"MOODLE_405_STABLE","php":"8.1","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"mysqli"},{"moodle-branch":"MOODLE_404_STABLE","php":"8.3","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"mariadb"},{"moodle-branch":"MOODLE_404_STABLE","php":"8.3","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"pgsql"},{"moodle-branch":"MOODLE_404_STABLE","php":"8.1","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"mariadb"},{"moodle-branch":"MOODLE_404_STABLE","php":"8.1","node":"22.14","mariadb-ver":"10.6","pgsql-ver":"13","mysql-ver":"8.0","database":"pgsql"}]}
+2026-05-28T11:32:29.4160509Z 
+2026-05-28T11:32:29.4160522Z 
+2026-05-28T11:32:29.4160712Z Setting output.. component = local_coodle
+2026-05-28T11:32:29.4161043Z 
+2026-05-28T11:32:29.4161063Z 
+2026-05-28T11:32:29.4161287Z Setting output.. highest_moodle_branch = MOODLE_501_STABLE
+2026-05-28T11:32:29.4330064Z Post job cleanup.
+2026-05-28T11:32:29.5330374Z [command]/usr/bin/git version
+2026-05-28T11:32:29.5368890Z git version 2.54.0
+2026-05-28T11:32:29.5417428Z Temporarily overriding HOME='/home/runner/work/_temp/5e957901-239e-4e4b-9480-7232ab2e2196' before making global git config changes
+2026-05-28T11:32:29.5418745Z Adding repository directory to the temporary git global config as a safe directory
+2026-05-28T11:32:29.5420573Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/moodle_local_coodle/moodle_local_coodle/plugin
+2026-05-28T11:32:29.5535086Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-05-28T11:32:29.5580067Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-05-28T11:32:29.5843052Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-05-28T11:32:29.5872253Z http.https://github.com/.extraheader
+2026-05-28T11:32:29.5892783Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-05-28T11:32:29.5953412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-05-28T11:32:29.6298756Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-28T11:32:29.6338032Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-05-28T11:32:29.6779774Z Post job cleanup.
+2026-05-28T11:32:29.7749042Z [command]/usr/bin/git version
+2026-05-28T11:32:29.7786226Z git version 2.54.0
+2026-05-28T11:32:29.7827625Z Temporarily overriding HOME='/home/runner/work/_temp/51b72fe0-b275-42b6-9108-6e30f696a8ae' before making global git config changes
+2026-05-28T11:32:29.7828558Z Adding repository directory to the temporary git global config as a safe directory
+2026-05-28T11:32:29.7833348Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/moodle_local_coodle/moodle_local_coodle/ci
+2026-05-28T11:32:29.7869666Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-05-28T11:32:29.7902976Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-05-28T11:32:29.8138415Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-05-28T11:32:29.8162353Z http.https://github.com/.extraheader
+2026-05-28T11:32:29.8174406Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-05-28T11:32:29.8206563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-05-28T11:32:29.8440596Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-28T11:32:29.8472518Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-05-28T11:32:29.8835991Z Evaluate and set job outputs
+2026-05-28T11:32:29.8857891Z Set output 'matrix'
+2026-05-28T11:32:29.8859332Z Set output 'component'
+2026-05-28T11:32:29.8860018Z Set output 'highest_moodle_branch'
+2026-05-28T11:32:29.8860360Z Set output 'release_required'
+2026-05-28T11:32:29.8861227Z Cleaning up orphan processes
+2026-05-28T11:32:29.9153303Z ##[warning]Node.js 20 actions are deprecated. The following actions are running on Node.js 20 and may not work as expected: actions/checkout@v4, shivammathur/setup-php@9e72090525849c5e82e596468b86eb55e9cc5401. Actions will be forced to run with Node.js 24 by default starting June 2nd, 2026. Node.js 20 will be removed from the runner on September 16th, 2026. Please check if updated versions of these actions are available that support Node.js 24. To opt into Node.js 24 now, set the FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true environment variable on the runner or in your workflow file. Once Node.js 24 becomes the default, you can temporarily opt out by setting ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

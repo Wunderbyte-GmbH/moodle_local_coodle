@@ -30,7 +30,7 @@ $context = \context_system::instance();
 $PAGE->set_context($context);
 require_login();
 
-require_once($CFG->dirroot.'/calendar/lib.php');
+require_once($CFG->dirroot . '/calendar/lib.php');
 
 $PAGE->set_url(new moodle_url('/local/coodle/calendar.php', []));
 $secondarynav = new secondary($PAGE);
@@ -44,9 +44,7 @@ echo $OUTPUT->header();
 
 global $CFG;
 
-require_once($CFG->dirroot.'/calendar/lib.php');
-
-$content = new stdClass;
+$content = new stdClass();
 $content->footer = '';
 
 $renderer = $PAGE->get_renderer('core_calendar');
@@ -56,7 +54,7 @@ $courseid = \local_coodle\advisor::get_advisor_course($USER->id);
 $categoryid = ($PAGE->context->contextlevel === CONTEXT_COURSECAT && !empty($PAGE->category)) ?
 $PAGE->category->id : null;
 $calendar = \calendar_information::create(time(), $courseid, $categoryid);
-list($data, $template) = calendar_get_view($calendar, 'monthblock', isloggedin());
+[$data, $template] = calendar_get_view($calendar, 'monthblock', isloggedin());
 
 $test = \core_calendar\local\api::get_events(
     time(),
@@ -74,7 +72,7 @@ $content->text .= $renderer->render_from_template($template, $data);
 $options = [
     'showfullcalendarlink' => true,
 ];
-list($footerdata, $footertemplate) = calendar_get_footer_options($calendar, $options);
+[$footerdata, $footertemplate] = calendar_get_footer_options($calendar, $options);
 $content->footer .= $renderer->render_from_template($footertemplate, $footerdata);
 $content->text .= $renderer->complete_layout();
 

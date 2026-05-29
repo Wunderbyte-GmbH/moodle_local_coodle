@@ -1,0 +1,7 @@
+2026-05-28T11:40:35.4580000Z Evaluating ci.if
+2026-05-28T11:40:35.4580000Z Evaluating: success()
+2026-05-28T11:40:35.4580000Z Result: true
+2026-05-28T11:40:35.4580000Z Evaluating ci.release.if
+2026-05-28T11:40:35.4580000Z Evaluating: (success() && (((inputs.enable_self_hosted_ci != true) && (needs.prepare_matrix.outputs.release_required == 'true'))))
+2026-05-28T11:40:35.4580000Z Expanded: (false && ((inputs.enable_self_hosted_ci != true) && (needs.prepare_matrix.outputs.release_required == 'true')))
+2026-05-28T11:40:35.4580000Z Result: false

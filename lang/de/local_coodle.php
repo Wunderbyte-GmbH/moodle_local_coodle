@@ -25,58 +25,53 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'COODLE Manager';
-$string['create_user'] = 'Teilnehmer_in erstellen';
-$string['createadvisor'] = 'Berater_in erstellen';
+$string['add_contactcard'] = 'Kontaktinfos hinzufügen';
+$string['add_file'] = 'Datei hochladen';
+$string['add_new_user']  = 'Teilnehmer_in hinzufügen';
+$string['add_todo'] = 'Aufgabe hinzufügen';
+$string['add_user'] = 'Teilnehmer_in hinzufügen';
+$string['advisor'] = 'Berater_in';
 $string['advisorcourse'] = 'Berater_innen Kurs';
 $string['advisorinfocourse'] = 'Info & Austausch';
-$string['registeredsince'] = 'Registered since';
-$string['usergroup'] = 'Usergroup';
-$string['status'] = 'Status';
-$string['actions'] = 'Actions';
-$string['status:inprogress'] = 'In progress';
-$string['status:starting'] = 'Starting';
-$string['status:finshed'] = 'Finished';
-$string['selectusers'] = 'Select User for Advisorrole';
-
-$string['advisor'] = 'Berater_in';
+$string['advisorlist'] = 'Berater_innenliste';
 $string['advisors'] = 'Berater_innen';
 $string['advisorsince'] = 'Anlagedatum';
+$string['calendar'] = 'Kalender';
 $string['client'] = 'Teilnehmer_in';
 $string['clients'] = 'Teilnehmer_innen';
-$string['ongoing_clients'] = 'Aktive Teilnehmer_innen';
-$string['qrlogin'] = 'QR-Login';
-$string['actions'] = 'Bearbeiten';
 $string['clientsince'] = 'Anlagedatum';
-
-$string['none'] = 'Select User for Advisorrole';
-$string['advisorlist'] = 'Berater_innenliste';
-$string['setadvisor'] = 'Berater setzen';
-
-$string['users'] = 'Teilnehmer_innen';
-$string['user'] = 'Teilnehmer_in';
-
-$string['groups'] = 'Gruppen';
-$string['calendar'] = 'Kalender';
-$string['forum'] = 'Forum';
+$string['create_user'] = 'Teilnehmer_in erstellen';
+$string['createadvisor'] = 'Berater_in erstellen';
 $string['files'] = 'Vorlagen';
-$string['add_user'] = 'Teilnehmer_in hinzufügen';
-$string['add_new_user']  = 'Teilnehmer_in hinzufügen';
-$string['add_file'] = 'Datei hochladen';
-$string['add_todo'] = 'Aufgabe hinzufügen';
+$string['forum'] = 'Forum';
+$string['groups'] = 'Gruppen';
+$string['none'] = 'Select User for Advisorrole';
+$string['ongoing_clients'] = 'Aktive Teilnehmer_innen';
+$string['pluginname'] = 'COODLE Manager';
+$string['qrlogin'] = 'QR-Login';
+$string['registeredsince'] = 'Registered since';
+$string['selectusers'] = 'Select User for Advisorrole';
+$string['setadvisor'] = 'Berater setzen';
+$string['status'] = 'Status';
+$string['status:finshed'] = 'Finished';
+$string['status:inprogress'] = 'In progress';
+$string['status:starting'] = 'Starting';
+$string['user'] = 'Teilnehmer_in';
+$string['usergroup'] = 'Usergroup';
+
+$string['actions'] = 'Bearbeiten';
+
 $string['userpage'] = 'TN Seite';
-$string['add_contactcard'] = 'Kontaktinfos hinzufügen';
+$string['users'] = 'Teilnehmer_innen';
+
 
 // Menu.
 $string['home'] = 'COODLE';
 $string['myclients'] = 'Meine Teilnehmer_innen';
-$string['calendar'] = 'Kalendar';
-$string['advisorlist'] = 'Berater_innen';
 $string['allclients'] = 'Alle Teilnehmer_innen';
 $string['mobilelogin'] = 'QR-Login';
 $string['newadvisor'] = 'Berater_innen';
 
-$string['forum'] = 'Berater_innenAustausch';
 
 $string['uploadfile'] = 'Datei hochladen';
 $string['usertodo'] = 'zum User senden';
@@ -90,8 +85,6 @@ $string['set_inactive'] = 'Inaktiv setzen';
 $string['add_recording'] = 'Aufnahme hinzufügen';
 
 $string['coodlewelcome'] = 'Herzlich Willkommen in der COODLE App';
-$string['setadvisor'] = 'Berater_in wechseln';
-
 $string['newadvisor'] = 'Neue_r Berater_in';
 
 // INFO.

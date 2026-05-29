@@ -41,7 +41,6 @@ use calendar_event;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_calendar_form extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()
@@ -97,16 +96,15 @@ class add_calendar_form extends dynamic_form {
 
         $mform->addGroup($group, 'durationgroup', '', '<br />', false);
 
-        $mform->disabledIf('timedurationuntil',         'duration', 'noteq', 1);
-        $mform->disabledIf('timedurationuntil[day]',    'duration', 'noteq', 1);
-        $mform->disabledIf('timedurationuntil[month]',  'duration', 'noteq', 1);
-        $mform->disabledIf('timedurationuntil[year]',   'duration', 'noteq', 1);
-        $mform->disabledIf('timedurationuntil[hour]',   'duration', 'noteq', 1);
+        $mform->disabledIf('timedurationuntil', 'duration', 'noteq', 1);
+        $mform->disabledIf('timedurationuntil[day]', 'duration', 'noteq', 1);
+        $mform->disabledIf('timedurationuntil[month]', 'duration', 'noteq', 1);
+        $mform->disabledIf('timedurationuntil[year]', 'duration', 'noteq', 1);
+        $mform->disabledIf('timedurationuntil[hour]', 'duration', 'noteq', 1);
         $mform->disabledIf('timedurationuntil[minute]', 'duration', 'noteq', 1);
 
         $mform->setType('timedurationminutes', PARAM_INT);
         $mform->disabledIf('timedurationminutes', 'duration', 'noteq', 2);
-
     }
 
     /**
@@ -135,7 +133,7 @@ class add_calendar_form extends dynamic_form {
         $courseid = \local_coodle\advisor::get_advisor_course($USER->id);
         $groupname = fullname($user) . ' (' . $data->userid . ')';
         $group = $DB->get_record('groups', ['courseid' => $courseid, 'name' => $groupname]);
-        require_once($CFG->dirroot.'/calendar/lib.php');
+        require_once($CFG->dirroot . '/calendar/lib.php');
         if ($group && $courseid && $user) {
             $event = new stdClass();
             $event->eventtype = "group";
@@ -173,7 +171,6 @@ class add_calendar_form extends dynamic_form {
      *     $this->set_data(get_entity($this->_ajaxformdata['cmid']));
      */
     public function set_data_for_dynamic_submission(): void {
-
     }
 
     /**

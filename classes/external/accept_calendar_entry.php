@@ -39,15 +39,21 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');
 
+/**
+ * External function to accept a calendar entry.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class add_calendar_entry extends external_api {
-
     /**
      * Describes the paramters for add_advisor.
      *
      * @return external_function_parameters
      */
-    public static function execute_parameters() : external_function_parameters {
-        return new external_function_parameters ([
+    public static function execute_parameters(): external_function_parameters {
+        return new external_function_parameters([
             'eventid' => new external_value(PARAM_INT, 'entity id', VALUE_REQUIRED),
             'acceptstatus' => new external_value(PARAM_INT, 'acceptstatus', VALUE_REQUIRED),
         ]);
@@ -70,15 +76,14 @@ class add_calendar_entry extends external_api {
         return $addadvisor;
     }
 
-    /*
+    /**
      * Returns description of method result value.
      *
-     * @return external_single_structure
+     * @return external_single_structure|external_value
      */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'error' => new external_value(PARAM_TEXT, 'error'),
-            ]
-        );
+            ]);
     }
 }

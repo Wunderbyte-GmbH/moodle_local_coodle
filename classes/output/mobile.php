@@ -28,8 +28,14 @@ use local_coodle\coodle_user;
 use local_coodle\settings_manager;
 use stdClass;
 
+/**
+ * Mobile output class for local_coodle.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class mobile {
-
     /**
      * Returns the javascript needed to initialize some Handlers
      *
@@ -131,7 +137,7 @@ class mobile {
         $userchosen = json_decode(get_user_preferences('coodleuser_chosen'));
 
         if ($coodleusersettings->isadvisor) {
-            if($userchosen->userid) {
+            if ($userchosen->userid) {
                 $userid = $userchosen->userid;
             } else {
                 $userid = $USER->id;
@@ -159,7 +165,7 @@ class mobile {
                 [
                     'id' => 'main',
                     'html' => $OUTPUT->render_from_template('local_coodle/mobile/mobile_beratung', $templatedata),
-                    'cache-view' => false
+                    'cache-view' => false,
                 ],
             ],
             'javascript' => '',
@@ -246,7 +252,7 @@ class mobile {
         $coodleuser = new coodle_user();
         $coodleuser->load_user($USER->id);
         $templatedata = new stdClass();
-        $pixurl = $CFG->wwwroot."/local/coodle/pix/";
+        $pixurl = $CFG->wwwroot . "/local/coodle/pix/";
         $templatedata->pixurl = $pixurl;
         return [
             'templates' => [
@@ -285,7 +291,7 @@ class mobile {
 
         $events = \local_coodle\external\get_calendar_events::execute($userid);
         $templatedata->events = [];
-        foreach($events['events'] as $event) {
+        foreach ($events['events'] as $event) {
             $templatedata->events[] = [
                 'name' => $event->name,
                 'location' => $event->location,
@@ -323,7 +329,7 @@ class mobile {
         $userchosen = json_decode(get_user_preferences('coodleuser_chosen'));
         $todolist = [];
         if ($coodleusersettings->isadvisor) {
-            if($userchosen) {
+            if ($userchosen) {
                 $userid = $userchosen->userid;
             } else {
                 return self::select_user();
@@ -352,7 +358,7 @@ class mobile {
                 [
                     'id' => 'main',
                     'html' => $OUTPUT->render_from_template('local_coodle/mobile/mobile_todos', $templatedata),
-                    'cache-view' => false
+                    'cache-view' => false,
                 ],
             ],
             'javascript' => file_get_contents($CFG->dirroot . "/local/coodle/mobile/js/modal.js"),

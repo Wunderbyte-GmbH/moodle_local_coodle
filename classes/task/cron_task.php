@@ -34,8 +34,11 @@ use local_coodle\settings_manager;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cron_task extends \core\task\scheduled_task {
-
-
+    /**
+     * Get the name of the task.
+     *
+     * @return string
+     */
     public function get_name() {
         // Return the name of the task.
         return get_string('cron_task', 'local_coodle');
@@ -65,6 +68,11 @@ class cron_task extends \core\task\scheduled_task {
         }
     }
 
+    /**
+     * Enrol all advisors to the advisor course.
+     *
+     * @return void
+     */
     public function enrol_advisors_to_advisorcourse() {
         $lastupdate = get_config('local_coodle', 'last_enrolement');
         \local_coodle\advisor::enrol_advisors_to_advisorcourse();

@@ -36,7 +36,6 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class advisor {
-
     /**
      * Userid of advisor
      *
@@ -79,6 +78,7 @@ class advisor {
      */
     public $token;
 
+    /** @var int Time the token was created. */
     public $tokencreated;
 
     /**
@@ -150,7 +150,7 @@ class advisor {
         // Enable seperate groups.
         $data->groupmode = 1;
         $data->category = \local_coodle\settings_manager::create_or_get_standard_coursecategory();
-        require_once($CFG->dirroot.'/course/lib.php');
+        require_once($CFG->dirroot . '/course/lib.php');
         $i = 1;
         while ($DB->record_exists('course', ['shortname' => $data->shortname]) || $DB->record_exists('course', ['shortname' => $data->id])) {
             $data->shortname = $data->shortname . "($i)";
@@ -362,6 +362,12 @@ class advisor {
         return [];
     }
 
+    /**
+     * Switch the advisor of a coodle user.
+     *
+     * @param stdClass $data Data containing user id and new advisor id.
+     * @return void
+     */
     public static function advisor_switch($data) {
         global $DB;
         $record = $DB->get_record('local_coodle_user', ['id' => $data->id]);
@@ -380,6 +386,12 @@ class advisor {
     }
 
 
+    /**
+     * Set the coodle advisor for a user.
+     *
+     * @param stdClass $data Data with user id and new advisor id.
+     * @return void
+     */
     public static function set_coodle_advisor($data) {
         global $DB;
         if ($DB->update_record('local_coodle_user', $data)) {
@@ -419,7 +431,7 @@ class advisor {
      * Create calendar entry
      */
     public function create_calendar_entry($advisorid, $userid, $eventdata) {
-        require_once($CFG->dirroot.'/calendar/lib.php');
+        require_once($CFG->dirroot . '/calendar/lib.php');
 
         $event = new stdClass();
         $event = $eventdata;
@@ -439,7 +451,6 @@ class advisor {
         \calendar_event::create($event, false);
 
         // TODO maybe create group event?
-
     }
 
     /**
@@ -487,6 +498,12 @@ class advisor {
         $DB->execute($sql, $params);
     }
 
+    /**
+     * Enrol a single advisor to the advisor course.
+     *
+     * @param int $userid Advisor user ID.
+     * @return void
+     */
     public function enrol_advisor_to_advisorcourse($userid) {
         $advisorcourse = get_config('local_coodle', 'coodleadvisorcourseid');
         if ($advisorcourse) {
@@ -494,6 +511,11 @@ class advisor {
         }
     }
 
+    /**
+     * Enrol all advisors to the advisor course.
+     *
+     * @return void
+     */
     public static function enrol_advisors_to_advisorcourse() {
         global $DB;
         $advisorcourse = get_config('local_coodle', 'coodleadvisorcourseid');

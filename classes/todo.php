@@ -26,15 +26,25 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class todo {
-
+    /** @var int User ID. */
     public $userid;
+    /** @var int Advisor ID. */
     public $advisorid;
+    /** @var string Todo text. */
     public $text;
+    /** @var int Time created. */
     public $timecreated;
+    /** @var int Time modified. */
     public $timemodified;
 
+    /** @var stdClass Todo data object. */
     protected $todo;
 
+    /**
+     * Constructor.
+     *
+     * @param stdClass|null $data Todo data.
+     */
     public function __construct($data = null) {
         global $USER;
         if (empty($data)) {
@@ -51,10 +61,21 @@ class todo {
         $this->todo = $tododata;
     }
 
+    /**
+     * Get the todo data object.
+     *
+     * @return stdClass
+     */
     public function get_todo_object() {
         return $this->todo;
     }
 
+    /**
+     * Load todo list for a given advisor.
+     *
+     * @param int $advisorid Advisor ID.
+     * @return array
+     */
     public function load_todolist($advisorid) {
         global $DB;
         $sql = "SELECT t.*, u.firstname, u.lastname FROM {local_coodle_todos} t
@@ -64,6 +85,13 @@ class todo {
         return array_values($todolist);
     }
 
+    /**
+     * Load todo list by user ID.
+     *
+     * @param int $userid User ID.
+     * @param int $status Optional status filter.
+     * @return array
+     */
     public function load_todolist_by_userid(int $userid, int $status = 0) {
         global $DB;
         $sql = "SELECT t.*, u.firstname, u.lastname  FROM {local_coodle_todos} t
@@ -88,6 +116,13 @@ class todo {
         return $todolist;
     }
 
+    /**
+     * Load todo list for an advisor view.
+     *
+     * @param int $userid User ID.
+     * @param int $status Optional status filter.
+     * @return array
+     */
     public function load_todolist_for_advisor(int $userid, int $status = 0) {
         global $DB;
         $sql = "SELECT t.*, u.firstname, u.lastname  FROM {local_coodle_todos} t
@@ -156,6 +191,13 @@ class todo {
         return $DB->get_record('local_coodle_todos', $params);
     }
 
+    /**
+     * Set the usertodo flag for a todo item.
+     *
+     * @param int $todoid Todo ID.
+     * @param int $usertodo Usertodo flag value.
+     * @return stdClass
+     */
     public static function set_todo_usertodo(int $todoid, int $usertodo) {
         global $DB;
 

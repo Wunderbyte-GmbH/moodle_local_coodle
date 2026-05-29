@@ -35,15 +35,21 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');
 
+/**
+ * External function to get user settings.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class get_user_settings extends external_api {
-
     /**
      * Describes the paramters for add_advisor.
      *
      * @return external_function_parameters
      */
-    public static function execute_parameters() : external_function_parameters {
-        return new external_function_parameters ([
+    public static function execute_parameters(): external_function_parameters {
+        return new external_function_parameters([
             'userid' => new external_value(PARAM_INT, 'userid', VALUE_REQUIRED),
         ]);
     }
@@ -61,23 +67,22 @@ class get_user_settings extends external_api {
 
         $isadvisor = \local_coodle\advisor::is_advisor($params['userid']);
         $isuser = \local_coodle\coodle_user::is_user($params['userid']);
-        $settings = json_encode(['isadvisor' => $isadvisor , 'isuser' => $isuser]);
+        $settings = json_encode(['isadvisor' => $isadvisor, 'isuser' => $isuser]);
         $coodlerole['settings'] = $settings;
         $coodlerole['error'] = '';
 
         return $coodlerole;
     }
 
-    /*
+    /**
      * Returns description of method result value.
      *
-     * @return external_single_structure
+     * @return external_single_structure|external_value
      */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'settings' => new external_value(PARAM_TEXT, 'settings'),
             'error' => new external_value(PARAM_TEXT, 'error'),
-            ]
-        );
+            ]);
     }
 }

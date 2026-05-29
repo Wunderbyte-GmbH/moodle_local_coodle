@@ -31,7 +31,6 @@ function xmldb_local_coodle_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2023062903) {
-
         // Add table local_coodle_adresses
         $table = new xmldb_table('local_coodle_advisor');
         $field = new xmldb_field('token', XMLDB_TYPE_CHAR, '255', null, null, null, null, 'timemodified');

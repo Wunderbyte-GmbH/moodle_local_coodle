@@ -38,7 +38,6 @@ use moodle_url;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_file_form extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()
@@ -53,7 +52,7 @@ class add_file_form extends dynamic_form {
         $options['subdirs'] = 0;
         $options['maxbytes'] = 204800;
         $options['maxfiles'] = null;
-        $options['accepted_types'] = ['jpg', 'jpeg', 'png', 'pdf' , 'doc', 'xls', 'docx', 'mp4', 'avi', 'odt', 'ods', 'odp'];
+        $options['accepted_types'] = ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'xls', 'docx', 'mp4', 'avi', 'odt', 'ods', 'odp'];
         $mform->addElement('filemanager', 'clientfiles_filemanager', get_string('uploadfile', 'local_coodle'), null, $options);
         $mform->addElement('hidden', 'id', $customdata['clientid']);
         $mform->setType('id', PARAM_INT);
@@ -61,7 +60,6 @@ class add_file_form extends dynamic_form {
         $mform->setType('doctype', PARAM_INT);
         $mform->addElement('hidden', 'sendmsg', $customdata['sendmsg']);
         $mform->setType('sendmsg', PARAM_BOOL);
-
     }
 
     /**
@@ -101,7 +99,7 @@ class add_file_form extends dynamic_form {
                         'component'    => $file->get_component(),
                         'filearea'     => 'clientfiles',
                         'itemid'       => 0,
-                        'filepath'     => '/'.$data->id.'/'.$data->doctype.'/',
+                        'filepath'     => '/' . $data->id . '/' . $data->doctype . '/',
                         'filename'     => $file->get_filename(),
                         'timecreated'  => time(),
                         'timemodified' => time(),
@@ -113,8 +111,14 @@ class add_file_form extends dynamic_form {
 
                     if ($data->sendmsg) {
                         $url = moodle_url::make_pluginfile_url(
-                            $newfile->get_contextid(), $newfile->get_component(),
-                            $newfile->get_filearea(), $newfile->get_itemid(), $newfile->get_filepath(), $newfile->get_filename(), false);
+                            $newfile->get_contextid(),
+                            $newfile->get_component(),
+                            $newfile->get_filearea(),
+                            $newfile->get_itemid(),
+                            $newfile->get_filepath(),
+                            $newfile->get_filename(),
+                            false
+                        );
                         $path = pathinfo($url);
                         switch ($path['extension']) {
                             case 'jpg':
@@ -137,15 +141,13 @@ class add_file_form extends dynamic_form {
                                 $msg = "<a href='$url' target='_blank'>" . $path['filename'] . "</a>";
                                 break;
                         }
-                        $conversationid = \core_message\api::get_conversation_between_users([$USER->id,  $data->clientid]);
+                        $conversationid = \core_message\api::get_conversation_between_users([$USER->id, $data->clientid]);
                          \core_message\api::send_message_to_conversation($USER->id, $conversationid, $msg, FORMAT_HTML);
-
                     }
                     // Now delete the original file.
                     $file->delete();
                 }
             }
-
         }
         return $data;
     }

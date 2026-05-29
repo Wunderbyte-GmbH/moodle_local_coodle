@@ -39,7 +39,6 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class create_advisor_form extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()
@@ -77,7 +76,7 @@ class create_advisor_form extends dynamic_form {
     public function process_dynamic_submission() {
         $data = $this->get_data();
         $courseid = \local_coodle\advisor::create_course_for_adivisor($data->userid);
-        $advisor = new \local_coodle\advisor($data->userid, $courseid,  true);
+        $advisor = new \local_coodle\advisor($data->userid, $courseid, true);
         return $data;
     }
 

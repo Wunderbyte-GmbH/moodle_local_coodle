@@ -30,16 +30,19 @@ define('COODLEUSER', 2);
  * @author Thomas Winkler
  * @copyright 2022 Wunderbyte GmbH
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_coodle
  */
 class settings_manager {
-
-
+    /** @var string Database table name. */
     private $table;
 
+    /** @var string Authentication token. */
     private $token;
 
+    /** @var int Record ID. */
     private $id;
 
+    /** @var int User ID. */
     private $userid;
     /**
      * Userid of advisor
@@ -49,6 +52,11 @@ class settings_manager {
     public $coursecategoryid;
 
 
+    /**
+     * Constructor.
+     *
+     * @param int $mode Mode constant (COODLEADVISOR or COODLEUSER).
+     */
     public function __construct(int $mode) {
         global $DB;
         if ($mode == COODLEADVISOR) {
@@ -63,7 +71,7 @@ class settings_manager {
      *
      * @return int
      */
-    public static function create_or_get_standard_coursecategory() : int {
+    public static function create_or_get_standard_coursecategory(): int {
         $categoryid = get_config('local_coodle', 'coursecategory');
         if (empty(get_config('local_coodle', 'coursecategory'))) {
             $coursecategory = \core_course_category::create(['name' => 'BeraterInnen']);
@@ -79,7 +87,7 @@ class settings_manager {
      * @param int $userid
      * @return boolean
      */
-    public static function is_advisor($userid = 0) : bool {
+    public static function is_advisor($userid = 0): bool {
         global $DB, $USER;
         if (empty($userid)) {
             $userid = $USER->id;
@@ -93,7 +101,7 @@ class settings_manager {
      * @param int $userid
      * @return boolean
      */
-    public static function is_user($userid = 0) : bool {
+    public static function is_user($userid = 0): bool {
         global $DB, $USER;
         if (empty($userid)) {
             $userid = $USER->id;
@@ -220,6 +228,5 @@ class settings_manager {
      * @return void
      */
     public function delete_user_messages(int $userid) {
-
     }
 }

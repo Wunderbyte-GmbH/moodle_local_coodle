@@ -40,7 +40,6 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_audio_recording extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()
@@ -95,28 +94,24 @@ class add_audio_recording extends dynamic_form {
         $messagetext = file_save_draft_area_files(
             // The id of the draft file area.
             $draftitemid,
-
             // The combination of contextid / component / filearea / itemid
             // form the virtual bucket that file are stored in.
             $context->id,
             'local_coodle',
             'clientfile',
             '20', // TODO: Where to put that  ...?
-
             // The options to pass.
             [
                 'subdirs' => false,
             ],
-
             // The text received from the form.
             $data->text
         );
 
         $messagetext = file_rewrite_pluginfile_urls(
-           $messagetext,
+            $messagetext,
             // The pluginfile URL which will serve the request.
             'pluginfile.php',
-
             // The combination of contextid / component / filearea / itemid
             // form the virtual bucket that file are stored in.
             $context->id,

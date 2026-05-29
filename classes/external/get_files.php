@@ -32,8 +32,14 @@ use external_value;
 use external_util;
 use stdClass;
 
+/**
+ * External function to retrieve files for a coodle user.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class get_files extends external_api {
-
     /**
      * Get all the files from coodle user clientfile area.
      *
@@ -41,7 +47,7 @@ class get_files extends external_api {
      * @return external_function_parameters
      * @throws moodle_exception if the entry is not found or the user is not authorized to delete the entry
      */
-    public static function execute_parameters() : external_function_parameters {
+    public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             // 'userid' => new external_value(PARAM_INT, 'The ID of the entry to delete'),
         ]);
@@ -61,12 +67,11 @@ class get_files extends external_api {
         $filestorage = get_file_storage();
 
         // Get all files from the file storage
-        $files = $filestorage->get_directory_files($context->id, 'local_coodle', 'clientfile', 0, '/' );
+        $files = $filestorage->get_directory_files($context->id, 'local_coodle', 'clientfile', 0, '/');
 
         // Output the file information
         foreach ($files as $file) {
             if ($file->get_filename() != '.') {
-
                 $fileinfo = [
                     'contextid' => $context->id,
                     'component' => 'local_coodle',
@@ -97,10 +102,10 @@ class get_files extends external_api {
         return $testfiles;
     }
 
-    /*
-     * Returns files of coodle userfilearea.
+    /**
+     * Returns description of method result value.
      *
-     * @return external_single_structure
+     * @return external_single_structure|external_value
      */
     public static function execute_returns() {
         return new external_single_structure(

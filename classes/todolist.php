@@ -28,7 +28,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class todolist {
-
     /**
      * Userid of advisor
      *
@@ -56,6 +55,12 @@ class todolist {
      */
     protected $todolist;
 
+    /**
+     * Constructor.
+     *
+     * @param int $clientid Client user ID.
+     * @param int $userid Advisor user ID.
+     */
     public function __construct(int $clientid = 0, int $userid = 0) {
         global $USER;
         if ($userid = 0) {
@@ -94,7 +99,7 @@ class todolist {
      * @param int $advisorid
      * @return int
      */
-    public static function delete_todo(int $advisorid) : int {
+    public static function delete_todo(int $advisorid): int {
         global $DB;
         $courseid = $DB->get_record('local_coodle_advisor', ['userid' => $advisorid], 'courseid', IGNORE_MISSING);
         // Delete todo

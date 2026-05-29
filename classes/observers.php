@@ -33,7 +33,6 @@ use local_coodle\advisor;
  * Event observer for local_coodle.
  */
 class observers {
-
     /**
      * Observer for the user_deleted event deletes all newsletter subscriptions of the user
      *

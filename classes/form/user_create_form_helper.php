@@ -26,15 +26,14 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class user_create_form_helper {
-
     /**
      * Returns the categoryid in which advisorcourses are listed and created
      *
      * @return int
      */
-    public static function create_user(stdClass $data) : int {
+    public static function create_user(stdClass $data): int {
         global $CFG;
-        require_once($CFG->dirroot.'/user/lib.php');
+        require_once($CFG->dirroot . '/user/lib.php');
         $user = $data;
         $user->confirmed = true;
         $user->mnethostid = $CFG->mnet_localhost_id;

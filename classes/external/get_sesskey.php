@@ -17,7 +17,7 @@
 /**
  * Class for exporting a course module summary from an stdClass.
  *
- * @package    local_rk_manager
+ * @package    local_coodle
  * @copyright  2022 Thomas Winkler
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,8 +29,14 @@ use moodle_exception;
 use external_function_parameters;
 use external_value;
 
+/**
+ * External function to get session key.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class get_sesskey extends external_api {
-
     /**
      * Delete an entry from the local_rk_manager_entry table.
      *
@@ -38,19 +44,24 @@ class get_sesskey extends external_api {
      * @return external_function_parameters
      * @throws moodle_exception if the entry is not found or the user is not authorized to delete the entry
      */
-    public static function execute_parameters() : external_function_parameters {
-        return new external_function_parameters(array(
+    public static function execute_parameters(): external_function_parameters {
+        return new external_function_parameters([
             'userid' => new external_value(PARAM_INT, 'The ID of the entry to delete'),
-        ));
+        ]);
     }
 
+    /**
+     * Execute the webservice.
+     *
+     * @param int $userid The user ID.
+     * @return array
+     */
     public static function execute($userid) {
-        global $USER, $DB;
 
-        $params = self::validate_parameters(self::execute_parameters(), array('entryid' => $userid));
+        $params = self::validate_parameters(self::execute_parameters(), ['entryid' => $userid]);
         $userid = $params['userid'];
 
-        $entry = $DB->get_record('local_rk_manager_entry', array('id' => $entryid));
+        $entry = $DB->get_record('local_rk_manager_entry', ['id' => $entryid]);
         if (!$entry) {
             throw new moodle_exception('entrynotfound', 'local_rk_manager');
         }
@@ -59,14 +70,18 @@ class get_sesskey extends external_api {
             throw new moodle_exception('notauthorized', 'local_rk_manager');
         }
 
-        $DB->delete_records('local_rk_manager_entry', array('id' => $entryid));
+        $DB->delete_records('local_rk_manager_entry', ['id' => $entryid]);
 
-        return array($sesskey = "asdasd");
+        return [$sesskey = "asdasd"];
     }
 
+    /**
+     * Returns description of method result value.
+     *
+     * @return external_single_structure|external_value
+     */
     public static function execute_returns() {
-        return new external_single_structure(
-            'sesskey' => new \external_value(PARAM_TEXT, 'sesskey')
-        );
+            'sesskey' => new \external_value(PARAM_TEXT, 'sesskey'),
+        ]);
     }
 }

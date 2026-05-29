@@ -27,15 +27,26 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class coodle_direction {
-
+    /** @var int User ID. */
     public $userid;
+    /** @var int Advisor ID. */
     public $advisorid;
+    /** @var string Direction text. */
     public $text;
+    /** @var int Time created. */
     public $timecreated;
+    /** @var int Time modified. */
     public $timemodified;
 
+    /** @var stdClass Direction data object. */
     public $direction;
 
+    /**
+     * Constructor.
+     *
+     * @param stdClass|null $data Direction data.
+     * @param int|null $id Direction ID.
+     */
     public function __construct($data = null, $id = null) {
         global $USER;
         if (empty($data)) {
