@@ -34,9 +34,9 @@ use stdClass;
  * @copyright Wunderbyte GmbH <info@wunderbyte.at>
  * @author Thomas Winkler
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_coodle
  */
 class set_password extends dynamic_form {
-
     /**
      * Get context for dynamic submission.
      * @return context
@@ -71,7 +71,7 @@ class set_password extends dynamic_form {
         $user->id = $data->id;
         $user->password = $data->password;
         permission::require_is_advisor_from_user($user->id);
-        require_once($CFG->dirroot.'/user/lib.php');
+        require_once($CFG->dirroot . '/user/lib.php');
 
         \user_update_user($user, true, false);
         return $data;
@@ -86,10 +86,9 @@ class set_password extends dynamic_form {
 
         $customdata = $this->_ajaxformdata;
 
-        $mform->addElement('hidden', 'id',  $customdata['id']);
+        $mform->addElement('hidden', 'id', $customdata['id']);
         $mform->setType('id', PARAM_INT);
         $mform->addElement('text', 'password', get_string('newpassword'));
-
     }
 
     /**

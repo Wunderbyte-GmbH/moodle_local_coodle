@@ -35,8 +35,8 @@ require_once($CFG->libdir . '/externallib.php');
 header('Access-Control-Allow-Origin: *');
 
 $userid = required_param('userid', PARAM_INT);
-$serviceshortname  = required_param('service',  PARAM_ALPHANUMEXT);
-$coodlesessionkey  = required_param('coodlesessionkey',  PARAM_ALPHANUMEXT);
+$serviceshortname = required_param('service', PARAM_ALPHANUMEXT);
+$coodlesessionkey = required_param('coodlesessionkey', PARAM_ALPHANUMEXT);
 
 $systemcontext = context_system::instance();
 
@@ -60,7 +60,6 @@ $reason = null;
 $user = \core_user::get_user($userid);
 
 if (!empty($user)) {
-
     // Cannot authenticate unless maintenance access is granted.
     $hasmaintenanceaccess = has_capability('moodle/site:maintenanceaccess', $systemcontext, $user);
     if (!empty($CFG->maintenance_enabled) && !$hasmaintenanceaccess) {
@@ -77,7 +76,7 @@ if (!empty($user)) {
     $userauth = get_auth_plugin($user->auth);
     if (!empty($userauth->config->expiration) && $userauth->config->expiration == 1) {
         $days2expire = $userauth->password_expire($user->username);
-        if (intval($days2expire) < 0 ) {
+        if (intval($days2expire) < 0) {
             throw new moodle_exception('passwordisexpired', 'webservice');
         }
     }
@@ -102,7 +101,7 @@ if (!empty($user)) {
 
     $siteadmin = has_capability('moodle/site:config', $systemcontext, $USER->id);
 
-    $usertoken = new stdClass;
+    $usertoken = new stdClass();
     $usertoken->token = $token->token;
     // Private token, only transmitted to https sites and non-admin users.
     if (!$siteadmin) {
@@ -113,7 +112,6 @@ if (!empty($user)) {
     echo json_encode($usertoken);
 
     $coodleuser->renew_token();
-
 } else {
     throw new moodle_exception('invalidlogin');
 }

@@ -33,9 +33,9 @@ use stdClass;
  * @copyright Wunderbyte GmbH <info@wunderbyte.at>
  * @author Thomas Winkler
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_coodle
  */
 class help_modal extends dynamic_form {
-
     /**
      * Get context for dynamic submission.
      * @return context

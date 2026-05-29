@@ -25,6 +25,13 @@ use core_qrcode;
  * @copyright  Wunderbyte GmbH <info@wunderbyte.at>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+/**
+ * Mobile API overrides for tool_mobile.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class mobileapioverrides extends \tool_mobile\api {
     /**
      * Generates a QR code with the site URL or for automatic login from the mobile app.

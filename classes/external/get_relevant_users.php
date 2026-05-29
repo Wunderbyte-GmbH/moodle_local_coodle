@@ -17,7 +17,7 @@
 /**
  * Handles external (web service) function calls related to search.
  *
- * @package core_search
+ * @package local_coodle
  * @copyright 2017 The Open University
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -49,8 +49,10 @@ class external extends \external_api {
      */
     public static function execute_parameters() {
         return new \external_function_parameters([
-                'query' => new external_value(PARAM_RAW,
-                    'Query string (full or partial user full name or other details)'),
+                'query' => new external_value(
+                    PARAM_RAW,
+                    'Query string (full or partial user full name or other details)'
+                ),
                 'courseid' => new external_value(PARAM_INT, 'Course id (0 if none)'),
                 ]);
     }
@@ -62,11 +64,12 @@ class external extends \external_api {
      */
     public static function execute_returns() {
         return new external_multiple_structure(
-                new external_single_structure([
+            new external_single_structure([
                     'id' => new external_value(PARAM_INT, 'User id'),
                     'fullname' => new external_value(PARAM_RAW, 'Full name as text'),
                     'profileimageurlsmall' => new external_value(PARAM_URL, 'URL to small profile image'),
-                ]));
+            ])
+        );
     }
 
     /**

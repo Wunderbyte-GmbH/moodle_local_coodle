@@ -40,7 +40,6 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_advisor_settings_form extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()

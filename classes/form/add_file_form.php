@@ -39,7 +39,6 @@ use moodle_url;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_file_form extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()
@@ -50,7 +49,7 @@ class add_file_form extends dynamic_form {
 
         $options['subdirs'] = 0;
         $options['maxfiles'] = null;
-        $options['accepted_types'] = ['jpg', 'jpeg', 'png', 'pdf' , 'doc', 'xls', 'docx', 'mp4', 'avi', 'odt', 'ods', 'odp'];
+        $options['accepted_types'] = ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'xls', 'docx', 'mp4', 'avi', 'odt', 'ods', 'odp'];
         $mform->addElement('filemanager', 'clientfiles_filemanager', get_string('uploadfile', 'local_coodle'), null, $options);
         $mform->addElement('hidden', 'clientid', $customdata['clientid']);
         $mform->setType('id', PARAM_INT);
@@ -58,7 +57,6 @@ class add_file_form extends dynamic_form {
         $mform->setType('doctype', PARAM_INT);
         $mform->addElement('hidden', 'sendmsg', $customdata['sendmsg']);
         $mform->setType('sendmsg', PARAM_BOOL);
-
     }
 
     /**
@@ -123,7 +121,7 @@ class add_file_form extends dynamic_form {
                             'component'    => $file->get_component(),
                             'filearea'     => 'clientfiles',
                             'itemid'       => 0,
-                            'filepath'     => '/'.$data->clientid.'/'.$data->doctype.'/',
+                            'filepath'     => '/' . $data->clientid . '/' . $data->doctype . '/',
                             'filename'     => $newfilename,
                             'timecreated'  => time(),
                             'timemodified' => time(),
@@ -171,7 +169,7 @@ class add_file_form extends dynamic_form {
                             case 'avi':
                             case 'mkv':
                                 // Handle video extensions.
-                                $msg = "<video><source src='".$path['filename']."'></video>";
+                                $msg = "<video><source src='" . $path['filename'] . "'></video>";
                                 break;
 
                             default:
@@ -180,7 +178,7 @@ class add_file_form extends dynamic_form {
                                 break;
                         }
                         if ($data->clientid) {
-                            $conversationid = \core_message\api::get_conversation_between_users([$USER->id,  $data->clientid]);
+                            $conversationid = \core_message\api::get_conversation_between_users([$USER->id, $data->clientid]);
                             \core_message\api::send_message_to_conversation($USER->id, $conversationid, $msg, FORMAT_HTML);
                         }
                     }
@@ -188,7 +186,6 @@ class add_file_form extends dynamic_form {
                     $file->delete();
                 }
             }
-
         }
         return $data;
     }

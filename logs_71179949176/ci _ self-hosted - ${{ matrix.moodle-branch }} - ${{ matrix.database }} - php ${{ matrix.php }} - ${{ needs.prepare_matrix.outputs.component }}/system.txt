@@ -1,0 +1,7 @@
+2026-05-28T11:32:31.8810000Z Evaluating ci.if
+2026-05-28T11:32:31.8810000Z Evaluating: success()
+2026-05-28T11:32:31.8810000Z Result: true
+2026-05-28T11:32:31.8810000Z Evaluating ci.setup_self_hosted.if
+2026-05-28T11:32:31.8810000Z Evaluating: (success() && ((inputs.enable_self_hosted_ci == true)))
+2026-05-28T11:32:31.8810000Z Expanded: (true && (false == true))
+2026-05-28T11:32:31.8810000Z Result: false

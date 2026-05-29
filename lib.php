@@ -30,8 +30,10 @@
 function local_coodle_render_navbar_output(\renderer_base $renderer) {
 
     // Early bail out conditions.
-    if (!isloggedin() || isguestuser() ||
-    (!is_siteadmin() && !local_coodle\advisor::is_advisor())) {
+    if (
+        !isloggedin() || isguestuser() ||
+        (!is_siteadmin() && !local_coodle\advisor::is_advisor())
+    ) {
         return;
     }
 

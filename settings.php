@@ -35,7 +35,7 @@ if ($hassiteconfig) {
     // Course ID of Webinarcourse.
     $settings->add(
         new admin_setting_configtext(
-            $componentname .'/coodleadvisorcourseid',
+            $componentname . '/coodleadvisorcourseid',
             get_string('coodleadvisorcourse', $componentname),
             get_string('coodleadvisorcourseid:description', $componentname),
             0,
@@ -46,7 +46,7 @@ if ($hassiteconfig) {
     // TODO: Date
     $settings->add(
         new admin_setting_configtext(
-            $componentname .'/coodledeletetime',
+            $componentname . '/coodledeletetime',
             get_string('coodledeleteusertime', $componentname),
             get_string('coodledeleteusertime:description', $componentname),
             0,

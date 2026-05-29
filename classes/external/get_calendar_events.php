@@ -46,14 +46,20 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');
 
+/**
+ * External function to get calendar events.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class get_calendar_events extends external_api {
-
     /**
      * Describes the paramters for add_advisor.
      *
      * @return external_function_parameters
      */
-    public static function execute_parameters() : external_function_parameters {
+    public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters(
             [
                 'userid' => new external_value(PARAM_INT, 'userid', VALUE_REQUIRED),
@@ -68,7 +74,7 @@ class get_calendar_events extends external_api {
     public static function execute(int $userid): array {
         global $DB, $CFG;
 
-        require_once($CFG->dirroot.'/calendar/lib.php');
+        require_once($CFG->dirroot . '/calendar/lib.php');
 
         // Parameter validation.
         $params = self::validate_parameters(self::execute_parameters(), ['userid' => $userid]);
@@ -92,30 +98,39 @@ class get_calendar_events extends external_api {
         $cu = new \local_coodle\coodle_user();
         $cu->load_user($params['userid']);
         $courseid = \local_coodle\advisor::get_courseid_from_advisorid((int)$cu->advisorid);
-        $groups = groups_get_user_groups((int) $courseid, $params['userid']);
-        $eventlist = calendar_get_legacy_events(strtotime("-1 day"), strtotime("+1 month"),
-        $params['userid'], $groups[0][0], $courseid, true,
-        $params['options']['ignorehidden']);
+        $groups = groups_get_user_groups($courseid, $params['userid']);
+        $eventlist = calendar_get_legacy_events(
+            strtotime("-1 day"),
+            strtotime("+1 month"),
+            $params['userid'],
+            $groups[0][0],
+            $courseid,
+            true,
+            $params['options']['ignorehidden']
+        );
         $events = $eventlist;
         return ['events' => $events, 'warnings' => $warnings];
     }
 
-    /*
+    /**
      * Returns description of method result value.
      *
-     * @return external_single_structure
+     * @return external_single_structure|external_value
      */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
-            'events' => new external_multiple_structure( new external_single_structure(
-                    [
+            'events' => new external_multiple_structure(new external_single_structure(
+                [
                         'id' => new external_value(PARAM_INT, 'event id'),
                         'name' => new external_value(PARAM_RAW, 'event name'),
                         'description' => new external_value(PARAM_RAW, 'Description', VALUE_OPTIONAL, null, NULL_ALLOWED),
                         'format' => new external_format_value('description'),
                         'courseid' => new external_value(PARAM_INT, 'course id'),
-                        'categoryid' => new external_value(PARAM_INT, 'Category id (only for category events).',
-                            VALUE_OPTIONAL),
+                        'categoryid' => new external_value(
+                            PARAM_INT,
+                            'Category id (only for category events).',
+                            VALUE_OPTIONAL
+                        ),
                         'groupid' => new external_value(PARAM_INT, 'group id'),
                         'userid' => new external_value(PARAM_INT, 'user id'),
                         'repeatid' => new external_value(PARAM_INT, 'repeat id'),
@@ -125,15 +140,20 @@ class get_calendar_events extends external_api {
                         'timestart' => new external_value(PARAM_INT, 'timestart'),
                         'timeduration' => new external_value(PARAM_INT, 'time duration'),
                         'visible' => new external_value(PARAM_INT, 'visible'),
-                        'uuid' => new external_value(PARAM_TEXT, 'unique id of ical events', VALUE_OPTIONAL,
-                         null, NULL_NOT_ALLOWED),
+                        'uuid' => new external_value(
+                            PARAM_TEXT,
+                            'unique id of ical events',
+                            VALUE_OPTIONAL,
+                            null,
+                            NULL_NOT_ALLOWED
+                        ),
                         'sequence' => new external_value(PARAM_INT, 'sequence'),
                         'timemodified' => new external_value(PARAM_INT, 'time modified'),
                         'subscriptionid' => new external_value(PARAM_INT, 'Subscription id', VALUE_OPTIONAL, null, NULL_ALLOWED),
-                    ], 'event')
-             ),
+                ],
+                'event'
+            )),
              'warnings' => new external_warnings(),
-            ]
-        );
+            ]);
     }
 }

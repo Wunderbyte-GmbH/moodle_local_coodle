@@ -20,7 +20,7 @@ defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once("$CFG->libdir/formslib.php");
-require_once($CFG->dirroot.'/user/lib.php');
+require_once($CFG->dirroot . '/user/lib.php');
 
 use context;
 use context_system;
@@ -35,9 +35,9 @@ use stdClass;
  * @copyright Wunderbyte GmbH <info@wunderbyte.at>
  * @author Thomas Winkler
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_coodle
  */
 class set_inactive extends dynamic_form {
-
     /**
      * Get context for dynamic submission.
      * @return context
@@ -85,7 +85,6 @@ class set_inactive extends dynamic_form {
             if ($user) {
                 $user->suspended = $setinactive;
                 user_update_user($user, false);
-
             }
         }
 
@@ -101,9 +100,9 @@ class set_inactive extends dynamic_form {
 
         $customdata = $this->_ajaxformdata;
 
-        $mform->addElement('hidden', 'id',  $customdata['id']);
+        $mform->addElement('hidden', 'id', $customdata['id']);
         $mform->setType('id', PARAM_INT);
-        $mform->addElement('hidden', 'setinactive',  $customdata['setinactive']);
+        $mform->addElement('hidden', 'setinactive', $customdata['setinactive']);
         $mform->setType('setinactive', PARAM_BOOL);
     }
 

@@ -33,9 +33,9 @@ use stdClass;
  * @copyright Wunderbyte GmbH <info@wunderbyte.at>
  * @author Thomas Winkler
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_coodle
  */
 class delete_calendar_event extends dynamic_form {
-
     /**
      * Get context for dynamic submission.
      * @return context
@@ -65,7 +65,7 @@ class delete_calendar_event extends dynamic_form {
     public function process_dynamic_submission(): stdClass {
         global $CFG, $DB;
         $data = $this->get_data();
-        require_once($CFG->dirroot.'/calendar/lib.php');
+        require_once($CFG->dirroot . '/calendar/lib.php');
         $event = \calendar_event::load($data->id);
 
         $event->delete();
@@ -83,10 +83,10 @@ class delete_calendar_event extends dynamic_form {
         $html = "<div>" . get_string($identifier, 'local_coodle') . "</div>";
         $mform->addElement('html', $html);
 
-        $mform->addElement('hidden', 'id',  $customdata['id']);
+        $mform->addElement('hidden', 'id', $customdata['id']);
         $mform->setType('id', PARAM_INT);
 
-        $mform->addElement('hidden', 'class',  $customdata['class']);
+        $mform->addElement('hidden', 'class', $customdata['class']);
         $mform->setType('class', PARAM_TEXT);
     }
 

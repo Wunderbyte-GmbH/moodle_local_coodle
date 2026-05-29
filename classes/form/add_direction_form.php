@@ -42,7 +42,6 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class add_direction_form extends dynamic_form {
-
     /**
      * {@inheritdoc}
      * @see moodleform::definition()
@@ -101,9 +100,15 @@ class add_direction_form extends dynamic_form {
             $adressid = $adress->add_direction();
         }
         if (isset($draftitemid)) {
-            $data->description = file_save_draft_area_files($draftitemid, $context->id,
-            'local_coodle', 'direction',
-            $adressid, ['subdirs' => true], $data->description);
+            $data->description = file_save_draft_area_files(
+                $draftitemid,
+                $context->id,
+                'local_coodle',
+                'direction',
+                $adressid,
+                ['subdirs' => true],
+                $data->description
+            );
             $updatedate = new stdClass();
             $updatedate->id = $adressid;
             $updatedate->text = $data->description;
@@ -136,7 +141,6 @@ class add_direction_form extends dynamic_form {
                 $data['description']['text'],
                 // The pluginfile URL which will serve the request.
                 'pluginfile.php',
-
                 // The combination of contextid / component / filearea / itemid
                 // form the virtual bucket that file are stored in.
                 $context->id,
