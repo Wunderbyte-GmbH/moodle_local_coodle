@@ -39,8 +39,15 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');
 
+/**
+ * External function to set coodle preferences.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class set_coodle_preferences extends external_api {
-
+    /** @var array List of allowed settings keys. */
     private static $allowedsettingsarray = [
         'coodle_settings',
         'coodle_user',
@@ -54,7 +61,7 @@ class set_coodle_preferences extends external_api {
      */
     public static function execute_parameters() {
         return new external_function_parameters(
-        [
+            [
             'preferences' => new external_multiple_structure(
                 new external_single_structure(
                     [
@@ -64,7 +71,7 @@ class set_coodle_preferences extends external_api {
                     ]
                 )
             ),
-        ]
+            ]
         );
     }
 
@@ -115,17 +122,18 @@ class set_coodle_preferences extends external_api {
      */
     public static function execute_returns() {
         return new external_single_structure(
-        [
+            [
             'saved' => new external_multiple_structure(
                 new external_single_structure(
                     [
                         'name' => new external_value(PARAM_RAW, 'The name of the preference'),
                         'userid' => new external_value(PARAM_INT, 'The user the preference was set for'),
                     ]
-                ), 'Preferences saved'
+                ),
+                'Preferences saved'
             ),
             'warnings' => new external_warnings(),
-        ]
+            ]
         );
     }
 }

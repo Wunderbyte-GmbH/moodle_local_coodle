@@ -34,29 +34,58 @@ class secondary extends core_secondary {
      *
      * @return void
      */
-
     public function initialise(): void {
         $isadvisor = \local_coodle\settings_manager::is_advisor();
         $isadmin = is_siteadmin();
         $advisorcoursid = get_config('local_coodle', 'coodleadvisorcourseid');
 
         if ($isadvisor) {
-            $this->add(get_string('home', 'local_coodle') , '/local/coodle/myusers.php', \navigation_node::TYPE_CUSTOM,
-            'clientlist', 'clientlist');
-            $this->add(get_string('calendar', 'local_coodle'), '/local/coodle/calendar.php', \navigation_node::TYPE_CUSTOM,
-            'calendar', 'calendar');
-            $this->add(get_string('mobilelogin', 'local_coodle'), '/local/coodle/myqrcode.php', \navigation_node::TYPE_CUSTOM,
-            'mobilelogin', 'mobilelogin');
+            $this->add(
+                get_string('home', 'local_coodle'),
+                '/local/coodle/myusers.php',
+                \navigation_node::TYPE_CUSTOM,
+                'clientlist',
+                'clientlist'
+            );
+            $this->add(
+                get_string('calendar', 'local_coodle'),
+                '/local/coodle/calendar.php',
+                \navigation_node::TYPE_CUSTOM,
+                'calendar',
+                'calendar'
+            );
+            $this->add(
+                get_string('mobilelogin', 'local_coodle'),
+                '/local/coodle/myqrcode.php',
+                \navigation_node::TYPE_CUSTOM,
+                'mobilelogin',
+                'mobilelogin'
+            );
             if ($advisorcoursid > 0) {
-                $this->add(get_string('advisorinfocourse', 'local_coodle'), '/course/view.php?id=' . $advisorcoursid , \navigation_node::TYPE_CUSTOM,
-                'advisorcourse', 'advisorcourse');
+                $this->add(
+                    get_string('advisorinfocourse', 'local_coodle'),
+                    '/course/view.php?id=' . $advisorcoursid,
+                    \navigation_node::TYPE_CUSTOM,
+                    'advisorcourse',
+                    'advisorcourse'
+                );
             }
         }
         if ($isadmin) {
-            $this->add(get_string('advisorlist', 'local_coodle') , '/local/coodle/advisorlist.php', \navigation_node::TYPE_CUSTOM,
-            'advisorlist', 'advisorlist');
-            $this->add(get_string('allclients', 'local_coodle') , '/local/coodle/allclients.php', \navigation_node::TYPE_CUSTOM,
-            'allclients', 'allclients');
+            $this->add(
+                get_string('advisorlist', 'local_coodle'),
+                '/local/coodle/advisorlist.php',
+                \navigation_node::TYPE_CUSTOM,
+                'advisorlist',
+                'advisorlist'
+            );
+            $this->add(
+                get_string('allclients', 'local_coodle'),
+                '/local/coodle/allclients.php',
+                \navigation_node::TYPE_CUSTOM,
+                'allclients',
+                'allclients'
+            );
         }
         $this->initialised = true;
     }

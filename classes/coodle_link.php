@@ -26,15 +26,25 @@ use stdClass;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class coodle_link {
-
+    /** @var int User ID. */
     public $userid;
+    /** @var int Advisor ID. */
     public $advisorid;
+    /** @var string Link text. */
     public $text;
+    /** @var int Time created. */
     public $timecreated;
+    /** @var int Time modified. */
     public $timemodified;
 
+    /** @var stdClass Link data object. */
     protected $link;
 
+    /**
+     * Constructor.
+     *
+     * @param stdClass|null $data Link data.
+     */
     public function __construct($data = null) {
         global $USER;
         if (empty($data)) {
@@ -51,6 +61,12 @@ class coodle_link {
         $this->link = $linkdata;
     }
 
+    /**
+     * Load list of links for a given advisor.
+     *
+     * @param int $advisorid Advisor ID.
+     * @return array
+     */
     public function load_linklist($advisorid) {
         global $DB;
         $sql = "SELECT t.*, u.firstname, u.lastname FROM {local_coodle_links} t
@@ -60,6 +76,12 @@ class coodle_link {
         return array_values($linklist);
     }
 
+    /**
+     * Load list of links for a given user.
+     *
+     * @param int $userid User ID.
+     * @return array
+     */
     public function load_linklist_by_userid(int $userid) {
         global $DB;
         $data = $DB->get_records('local_coodle_links', ['userid' => $userid]);

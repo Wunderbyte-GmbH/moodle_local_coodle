@@ -25,19 +25,19 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'COODLE Manager';
-$string['create_user'] = 'Create User';
-$string['createadvisor'] = 'Create Advisor';
+$string['actions'] = 'Actions';
 $string['advisorcourse'] = 'Info';
 $string['advisorinfocourse'] = 'Advisorcourse';
+$string['create_user'] = 'Create User';
+$string['createadvisor'] = 'Create Advisor';
+$string['pluginname'] = 'COODLE Manager';
 $string['registeredsince'] = 'Registered since';
-$string['usergroup'] = 'Usergroup';
+$string['selectusers'] = 'Select User for Advisorrole';
 $string['status'] = 'Status';
-$string['actions'] = 'Actions';
+$string['status:finshed'] = 'Finished';
 $string['status:inprogress'] = 'In progress';
 $string['status:starting'] = 'Starting';
-$string['status:finshed'] = 'Finished';
-$string['selectusers'] = 'Select User for Advisorrole';
+$string['usergroup'] = 'Usergroup';
 
 // ADVISOR Page.
 $string['advisor'] = 'Advisor';
@@ -47,7 +47,6 @@ $string['client'] = 'Client';
 $string['clients'] = 'Clients';
 $string['ongoing_clients'] = 'Aktive Teilnehmer_innen';
 $string['qrlogin'] = 'QR-Login';
-$string['actions'] = 'Bearbeiten';
 
 $string['clientsince'] = 'Client since';
 $string['addadvisor'] = 'Add advisor';

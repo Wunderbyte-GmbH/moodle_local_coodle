@@ -37,17 +37,22 @@ use local_coodle\todo;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class coodle_user {
-
+    /** @var string Authentication token. */
     private $token;
 
+    /** @var int Record ID. */
     private $id;
 
+    /** @var int User ID. */
     private $userid;
 
+    /** @var int Advisor user ID. */
     public $advisorid;
 
+    /**
+     * Constructor.
+     */
     public function __construct() {
-
     }
 
     // TODO Replace with setting manager.
@@ -179,6 +184,12 @@ class coodle_user {
         return $data;
     }
 
+    /**
+     * Gets a single coodle user record.
+     *
+     * @param int $userid User ID.
+     * @return stdClass
+     */
     public static function get_coodle_user(int $userid) {
         global $DB;
         $sql = "SELECT cu.*, u.firstname as clientfirstname, u.lastname as clientlastname
@@ -189,6 +200,12 @@ class coodle_user {
         return $data;
     }
 
+    /**
+     * Prepare coodle users array for a select element.
+     *
+     * @param array $users Array of coodle user objects.
+     * @return array
+     */
     public static function prepare_coodle_users_for_select(array $users) {
         $select = [];
         foreach ($users as $user) {
@@ -198,6 +215,12 @@ class coodle_user {
         return $select;
     }
 
+    /**
+     * Get all todos for a given coodle user.
+     *
+     * @param int $userid User ID.
+     * @return array
+     */
     public static function get_coodle_todos($userid) {
         global $DB;
         $todo = new \local_coodle\todo();
@@ -218,9 +241,12 @@ class coodle_user {
             $coodleuser->userid
         );
         $mobileqr = '<a class="btn btn-primary w-100 mt-2 coodle-qr" data-toggle="collapse" role="button"' .
-         'aria-expanded="false" href="#qrcode-' .$coodleuser->userid .'">QR-Code</a>';
-        $mobileqr .= \html_writer::div(\html_writer::img($qrcodeimg, 'token',
-         ['class' => 'qrcode']), 'collapse mt-4', ['id' => 'qrcode-'.$coodleuser->userid]);
+         'aria-expanded="false" href="#qrcode-' . $coodleuser->userid . '">QR-Code</a>';
+        $mobileqr .= \html_writer::div(\html_writer::img(
+            $qrcodeimg,
+            'token',
+            ['class' => 'qrcode']
+        ), 'collapse mt-4', ['id' => 'qrcode-' . $coodleuser->userid]);
         return $mobileqr;
     }
 
@@ -245,18 +271,26 @@ class coodle_user {
                 $tdata->token,
                 $coodleuser->userid
             );
-            $mobileqr = \html_writer::link('#qrcode-'.$coodleuser->userid, '',
+            $mobileqr = \html_writer::link(
+                '#qrcode-' . $coodleuser->userid,
+                '',
                 ['class' => 'btn btn-primary mt-2 fa fa-2x fa-qrcode coodle-qr', 'data-toggle' => 'collapse',
-                'role' => 'button', 'aria-expanded' => 'false', ]);
+                'role' => 'button',
+                'aria-expanded' => 'false',
+                ]
+            );
             $mobileqr = '<a class="btn btn-primary mt-2 coodle-qr" data-toggle="collapse" role="button"' .
-             'aria-expanded="false" href="#qrcode-'.$coodleuser->userid .'"><i class="fa fa-2x fa-qrcode"></i></a>';
-            $mobileqr .= \html_writer::div(\html_writer::img($qrcodeimg, 'token',
-             ['class' => 'qrcode']), 'collapse mt-4', ['id' => 'qrcode-'.$coodleuser->userid]);
+             'aria-expanded="false" href="#qrcode-' . $coodleuser->userid . '"><i class="fa fa-2x fa-qrcode"></i></a>';
+            $mobileqr .= \html_writer::div(\html_writer::img(
+                $qrcodeimg,
+                'token',
+                ['class' => 'qrcode']
+            ), 'collapse mt-4', ['id' => 'qrcode-' . $coodleuser->userid]);
             $tdata->qrcode = $mobileqr;
             $tdata->todos = self::get_coodle_todos($coodleuser->userid);
             $templatedata[] = $tdata;
             // Count Users.
-            if ($coodleuser->deleted == "1" ) {
+            if ($coodleuser->deleted == "1") {
                 $countdeleted++;
             } else {
                 $countactive++;
@@ -281,6 +315,12 @@ class coodle_user {
         return $data;
     }
 
+    /**
+     * Get all directions for a given coodle user.
+     *
+     * @param int $userid User ID.
+     * @return array
+     */
     public function get_coodleuser_directions($userid) {
 
         $direction = new coodle_direction();
@@ -297,7 +337,6 @@ class coodle_user {
                 $direction->text,
                 // The pluginfile URL which will serve the request.
                 'pluginfile.php',
-
                 // The combination of contextid / component / filearea / itemid
                 // form the virtual bucket that file are stored in.
                 $context->id,
@@ -368,7 +407,11 @@ class coodle_user {
 
         // Get all files from the file storage.
         $files = $filestorage->get_directory_files(
-            $context->id, 'local_coodle', 'clientfiles', 0, '/' . $this->userid . '/' . $doctype . '/'
+            $context->id,
+            'local_coodle',
+            'clientfiles',
+            0,
+            '/' . $this->userid . '/' . $doctype . '/'
         );
         $fileoutput = [];
         // Output the file information.
@@ -391,7 +434,7 @@ class coodle_user {
                     'local_coodle',
                     'clientfiles',
                     0,
-                    '/' .$this->userid . '/' . $doctype . '/',
+                    '/' . $this->userid . '/' . $doctype . '/',
                     $file->get_filename(),
                     false
                 );

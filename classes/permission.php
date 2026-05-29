@@ -29,7 +29,6 @@ use context_system;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class permission {
-
     /**
      * Require given user can view reports list
      *
@@ -42,24 +41,44 @@ class permission {
         }
     }
 
+    /**
+     * Check if the given user is a site administrator or has the coodle admin capability.
+     *
+     * @param int|null $userid User ID, or null for the current user.
+     * @return bool
+     */
     public static function is_superadmin(?int $userid = null): bool {
         global $CFG, $USER, $DB;
         $userid = $userid ?: (int) $USER->id;
         $context = context_system::instance();
 
-        if (is_siteadmin($userid) ||
-            has_capability('moodle/coodle:canmanageadvisors', $context, $userid)) {
+        if (
+            is_siteadmin($userid) ||
+            has_capability('moodle/coodle:canmanageadvisors', $context, $userid)
+        ) {
             return true;
         }
         return false;
     }
 
+    /**
+     * Require that the given user is an advisor.
+     *
+     * @param int|null $userid User ID, or null for the current user.
+     * @throws exception
+     */
     public static function require_is_advisor(?int $userid = null): void {
         if (!static::is_advisor($userid)) {
             throw new \exception('not allowed');
         }
     }
 
+    /**
+     * Check if the given user is an advisor.
+     *
+     * @param int|null $userid User ID, or null for the current user.
+     * @return bool
+     */
     public static function is_advisor(?int $userid = null) {
         global $DB, $USER;
         $userid = $userid ?: (int) $USER->id;
@@ -67,12 +86,24 @@ class permission {
         return ($DB->record_exists('local_coodle_advisor', ['userid' => $userid]) || is_siteadmin());
     }
 
+    /**
+     * Require that the given user is an advisor (by user ID).
+     *
+     * @param int $userid User ID to check.
+     * @return void
+     */
     public static function is_advisor_from_user(int $userid): void {
         if (!static::is_advisor($userid)) {
             throw new \exception('not allowed');
         }
     }
 
+    /**
+     * Check if the given user is an advisor for the current advisor's clients.
+     *
+     * @param int $userid User ID to check.
+     * @return bool
+     */
     public static function require_is_advisor_from_user(int $userid) {
         global $DB, $USER;
         $userid = $userid ?: (int) $USER->id;

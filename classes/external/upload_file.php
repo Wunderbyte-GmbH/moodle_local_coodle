@@ -35,8 +35,14 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->libdir . '/externallib.php');
 
+/**
+ * External function to upload a file.
+ *
+ * @package    local_coodle
+ * @copyright  2022 Wunderbyte GmbH
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class upload_file extends external_api {
-
     /**
      * Returns description of method parameters
      *
@@ -125,7 +131,7 @@ class upload_file extends external_api {
                         'component'    => $file->get_component(),
                         'filearea'     => 'clientfiles',
                         'itemid'       => 0,
-                        'filepath'     => '/'.$userid.'/'.$folder.'/',
+                        'filepath'     => '/' . $userid . '/' . $folder . '/',
                         'filename'     => $newfilename,
                         'timecreated'  => time(),
                         'timemodified' => time(),
@@ -153,7 +159,7 @@ class upload_file extends external_api {
                     'local_coodle',
                     'clientfiles',
                     0,
-                    '/'.$userid.'/'.$folder.'/',
+                    '/' . $userid . '/' . $folder . '/',
                     $file->get_filename(),
                     false
                 )->out();
@@ -170,7 +176,6 @@ class upload_file extends external_api {
     public static function execute_returns() {
         return new external_single_structure([
             'fileurl' => new external_value(PARAM_TEXT, 'fileurl'),
-            ]
-        );
+            ]);
     }
 }

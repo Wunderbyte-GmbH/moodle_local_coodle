@@ -31,9 +31,9 @@ global $CFG;
  * @author Thomas Winkler
  * @copyright 2022 Wunderbyte GmbH
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package local_coodle
  */
 class coodle_pushnotification {
-
     /**
      * Userid of user to send
      *
