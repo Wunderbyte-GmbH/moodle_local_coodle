@@ -161,25 +161,25 @@ class coodle_user {
         return $data;
     }
 
-    // TODO: user to advisor.
-    /**
-     * Gets coodle users for a given advisor.
-     *
-     * @param int|null $userid Advisor user ID, or null for the current user.
-     * @return array
-     */
-    public static function get_coodle_users(int $userid = null) {
+    // TODO: user to advisor.    
+    public static function get_coodle_users(int $userid = null, int $withoutinactive = null) {
         global $DB, $USER;
 
         if (!$userid) {
             $userid = $USER->id;
         }
+
+        if ($withoutinactive) {
+            $where = "WHERE cu.advisorid = $userid  AND cu.deleted = 0";
+        } else {
+            $where = "WHERE cu.advisorid = $userid ORDER BY cu.deleted";
+        }
         $sql = "SELECT cu.*, u.firstname as clientfirstname, u.lastname as clientlastname,
         ua.firstname as advisorfirstname, ua.lastname as advisorlastname, a.courseid
          FROM {local_coodle_advisor} a RIGHT JOIN {local_coodle_user} cu on a.userid = cu.advisorid
          JOIN {user} u on cu.userid = u.id
-         LEFT JOIN {user} ua on cu.advisorid = ua.id
-         WHERE cu.advisorid = $userid ORDER BY cu.deleted";
+         LEFT JOIN {user} ua on cu.advisorid = ua.id 
+         " . $where;
         $data = $DB->get_records_sql($sql);
         return $data;
     }
