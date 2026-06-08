@@ -161,8 +161,14 @@ class coodle_user {
         return $data;
     }
 
-    // TODO: user to advisor.    
-    public static function get_coodle_users(int $userid = null, int $withoutinactive = null) {
+    // TODO: user to advisor.
+    /**
+     * Gets coodle users for a given advisor.
+     *
+     * @param int|null $userid Advisor user ID, or null for the current user.
+     * @return array
+     */
+    public static function get_coodle_users(int $userid = null) {
         global $DB, $USER;
 
         if (!$userid) {
